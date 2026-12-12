@@ -46,6 +46,7 @@ interface SidebarLayoutProps {
   role: UserRole;
   hotelProfile: HotelProfile;
   onResetDemo: () => void;
+  onGoHome?: () => void;
   badges: {
     services: number;
     cleaning: number;
@@ -71,6 +72,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
   role,
   hotelProfile,
   onResetDemo,
+  onGoHome,
   badges,
   children,
 }) => {
@@ -148,7 +150,8 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
       {/* Brand Header */}
       <div className="flex items-center justify-between border-b border-gray-100 px-4 py-3.5">
         <button
-          onClick={() => handleNavClick('board')}
+          onClick={() => (onGoHome ? onGoHome() : handleNavClick('board'))}
+          title="Back to 4-Business Home"
           className="flex items-center gap-2 text-left"
         >
           <span className="font-display text-lg font-extrabold tracking-tight text-gray-900">

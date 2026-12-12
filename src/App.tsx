@@ -3,6 +3,7 @@ import { ActiveTab, Language, UserRole } from './types/pms';
 import { usePmsStore } from './store/usePmsStore';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import { AuthScreen } from './components/AuthScreen';
+import { LandingPage } from './components/LandingPage';
 import { SidebarLayout } from './components/SidebarLayout';
 import { RoomsBoardModule } from './components/RoomsBoardModule';
 import { RoomsSetupModule } from './components/RoomsSetupModule';
@@ -45,11 +46,21 @@ export function App() {
   }, []);
 
   const store = usePmsStore(userId);
+  const [showLanding, setShowLanding] = useState(true);
   const [activeTab, setActiveTab] = useState<ActiveTab>('board');
   const [lang, setLang] = useState<Language>('en');
   const [role, setRole] = useState<UserRole>('owner');
   const [quickRoomId, setQuickRoomId] = useState<string | undefined>(undefined);
   const [selectedBookingId, setSelectedBookingId] = useState<string | undefined>(undefined);
+
+  if (showLanding) {
+    return (
+      <LandingPage
+        hotelProfile={store.state.hotelProfile}
+        onEnterDashboard={() => setShowLanding(false)}
+      />
+    );
+  }
 
   if (isSupabaseConfigured && !userId && !demoBypass) {
     return <AuthScreen onContinueDemo={() => setDemoBypass(true)} />;
@@ -68,6 +79,7 @@ export function App() {
       role={role}
       hotelProfile={store.state.hotelProfile}
       onResetDemo={store.resetDemo}
+      onGoHome={() => setShowLanding(true)}
       badges={{
         services: pendingServices,
         cleaning: cleaningCount,
