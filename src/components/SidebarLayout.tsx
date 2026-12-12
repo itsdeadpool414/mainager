@@ -259,14 +259,14 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
                     title={item.label}
                     className={`flex w-full items-center justify-between rounded-xl px-2.5 py-2 text-sm transition ${
                       active
-                        ? 'bg-[#0F2E57] font-semibold text-white shadow-sm'
-                        : 'text-gray-700 hover:bg-gray-100'
+                        ? 'bg-[#1E6FD9] font-semibold text-white shadow-sm'
+                        : 'text-blue-100 hover:bg-blue-500/20 hover:text-white'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 truncate">
                       <span
                         className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${
-                          active ? 'bg-white/15 text-white' : item.tint
+                          active ? 'bg-white/20 text-white' : 'bg-white/10 text-blue-300'
                         }`}
                       >
                         <Icon className="h-4 w-4" />
@@ -305,7 +305,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
               <button
                 onClick={() => onChangeLang('en')}
                 className={`rounded-lg py-1 text-xs font-bold transition ${
-                  lang === 'en' ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500'
+                  lang === 'en' ? 'bg-[#1E6FD9] text-white shadow-xs' : 'text-blue-200'
                 }`}
               >
                 English
@@ -313,7 +313,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
               <button
                 onClick={() => onChangeLang('hi')}
                 className={`rounded-lg py-1 text-xs font-bold transition ${
-                  lang === 'hi' ? 'bg-white text-gray-900 shadow-xs' : 'text-gray-500'
+                  lang === 'hi' ? 'bg-[#1E6FD9] text-white shadow-xs' : 'text-blue-200'
                 }`}
               >
                 हिंदी

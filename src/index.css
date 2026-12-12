@@ -72,7 +72,7 @@
   animation: floatSlow 4.2s ease-in-out infinite;
 }
 
-/* Global Hero-Matched 3D Dark-Navy Glassmorphic Theme for all Dashboards */
+/* Global Hero-Matched 3D Dark-Navy Glassmorphic Theme with High-Contrast Text */
 .hero-3d-shell {
   background-color: #0b2243;
   background-image:
@@ -84,22 +84,73 @@
 
 .hero-3d-shell .bg-white,
 .hero-3d-shell .bg-white\/90 {
-  background-color: rgba(10, 29, 58, 0.88) !important;
+  background-color: rgba(10, 29, 58, 0.92) !important;
   backdrop-filter: blur(12px);
-  border-color: rgba(96, 165, 250, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.22) !important;
   box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.55);
 }
 
 .hero-3d-shell .bg-\[\#F8FAFC\],
 .hero-3d-shell .bg-\[\#f8faff\],
 .hero-3d-shell .bg-\[\#f0f7ff\],
+.hero-3d-shell .bg-\[\#f0f7ff\]\/70,
 .hero-3d-shell .bg-slate-50,
 .hero-3d-shell .bg-slate-100,
-.hero-3d-shell .bg-gray-100 {
-  background-color: rgba(15, 46, 87, 0.65) !important;
-  border-color: rgba(96, 165, 250, 0.18) !important;
+.hero-3d-shell .bg-gray-50,
+.hero-3d-shell .bg-gray-100,
+.hero-3d-shell .bg-gray-200 {
+  background-color: rgba(15, 46, 87, 0.72) !important;
+  border-color: rgba(96, 165, 250, 0.2) !important;
 }
 
+/* Darken light pastel status cards & badges so text is always crisp */
+.hero-3d-shell .bg-blue-50,
+.hero-3d-shell .bg-blue-50\/40,
+.hero-3d-shell .bg-blue-50\/30,
+.hero-3d-shell .bg-blue-100,
+.hero-3d-shell .bg-indigo-50 {
+  background-color: rgba(30, 111, 217, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+}
+
+.hero-3d-shell .bg-emerald-50,
+.hero-3d-shell .bg-emerald-100,
+.hero-3d-shell .bg-teal-50,
+.hero-3d-shell .bg-lime-50 {
+  background-color: rgba(16, 185, 129, 0.18) !important;
+  border-color: rgba(52, 211, 153, 0.35) !important;
+}
+
+.hero-3d-shell .bg-amber-50,
+.hero-3d-shell .bg-amber-50\/40,
+.hero-3d-shell .bg-amber-50\/50,
+.hero-3d-shell .bg-amber-100 {
+  background-color: rgba(245, 158, 11, 0.18) !important;
+  border-color: rgba(251, 191, 36, 0.35) !important;
+}
+
+.hero-3d-shell .bg-rose-50,
+.hero-3d-shell .bg-rose-50\/40,
+.hero-3d-shell .bg-rose-100,
+.hero-3d-shell .bg-red-50,
+.hero-3d-shell .bg-red-50\/60,
+.hero-3d-shell .bg-pink-50,
+.hero-3d-shell .bg-violet-50 {
+  background-color: rgba(244, 63, 94, 0.18) !important;
+  border-color: rgba(251, 113, 133, 0.35) !important;
+}
+
+/* Fix hover states that used light backgrounds */
+.hero-3d-shell .hover\:bg-gray-100:hover,
+.hero-3d-shell .hover\:bg-gray-50:hover,
+.hero-3d-shell .hover\:bg-slate-100:hover,
+.hero-3d-shell .hover\:bg-slate-50:hover,
+.hero-3d-shell .hover\:bg-gray-200:hover {
+  background-color: rgba(30, 111, 217, 0.25) !important;
+  color: #ffffff !important;
+}
+
+/* High-contrast text colors on dark navy */
 .hero-3d-shell .text-gray-900,
 .hero-3d-shell .text-\[\#0b2243\],
 .hero-3d-shell .text-\[\#0F2E57\],
@@ -112,7 +163,7 @@
 .hero-3d-shell .text-slate-700,
 .hero-3d-shell .text-gray-600,
 .hero-3d-shell .text-slate-600 {
-  color: #cbd5e1 !important;
+  color: #e2e8f0 !important;
 }
 
 .hero-3d-shell .text-gray-500,
@@ -122,20 +173,58 @@
   color: #94a3b8 !important;
 }
 
+.hero-3d-shell .text-blue-800,
+.hero-3d-shell .text-blue-700,
+.hero-3d-shell .text-blue-600,
+.hero-3d-shell .text-\[\#1E6FD9\] {
+  color: #93c5fd !important;
+}
+
+.hero-3d-shell .text-emerald-900,
+.hero-3d-shell .text-emerald-800,
+.hero-3d-shell .text-emerald-700,
+.hero-3d-shell .text-emerald-600 {
+  color: #6ee7b7 !important;
+}
+
+.hero-3d-shell .text-amber-800,
+.hero-3d-shell .text-amber-700,
+.hero-3d-shell .text-amber-600 {
+  color: #fcd34d !important;
+}
+
+.hero-3d-shell .text-rose-800,
+.hero-3d-shell .text-rose-700,
+.hero-3d-shell .text-rose-600,
+.hero-3d-shell .text-red-600,
+.hero-3d-shell .text-red-500 {
+  color: #fda4af !important;
+}
+
+/* Keep white text crisp on solid colored buttons */
+.hero-3d-shell .bg-\[\#1E6FD9\],
+.hero-3d-shell .bg-blue-600,
+.hero-3d-shell .bg-emerald-600,
+.hero-3d-shell .bg-amber-500,
+.hero-3d-shell .bg-amber-600,
+.hero-3d-shell .bg-rose-600 {
+  color: #ffffff !important;
+}
+
 .hero-3d-shell .border-gray-200,
 .hero-3d-shell .border-gray-100,
 .hero-3d-shell .border-slate-200,
 .hero-3d-shell .border-slate-100,
 .hero-3d-shell .border-blue-100 {
-  border-color: rgba(96, 165, 250, 0.2) !important;
+  border-color: rgba(96, 165, 250, 0.22) !important;
 }
 
 .hero-3d-shell input,
 .hero-3d-shell select,
 .hero-3d-shell textarea {
-  background-color: rgba(6, 18, 36, 0.85) !important;
+  background-color: rgba(6, 18, 36, 0.9) !important;
   color: #f8fafc !important;
-  border-color: rgba(96, 165, 250, 0.28) !important;
+  border-color: rgba(96, 165, 250, 0.3) !important;
 }
 
 .hero-3d-shell input::placeholder {
@@ -143,7 +232,7 @@
 }
 
 .hero-3d-shell table thead {
-  background-color: rgba(15, 46, 87, 0.85) !important;
+  background-color: rgba(15, 46, 87, 0.9) !important;
 }
 
 .hero-3d-shell tbody tr {
