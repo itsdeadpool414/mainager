@@ -2,7 +2,7 @@ import { Language } from '../types/pms';
 
 export const LABELS: Record<Language, Record<string, string>> = {
   en: {
-    brandSub: 'Hotel Nexa, Jaipur · 0% Commission',
+    brandSub: 'Hotel Nexa · 0% Commission',
     tagline: '1 System, Poora Hotel Aapke Phone Par',
     tabBoard: 'Rooms & Rates',
     tabBooking: 'QR Booking',

@@ -38,7 +38,7 @@ export const INITIAL_ROOMS: Room[] = [
 export const INITIAL_GUESTS: GuestProfile[] = [
   { phone: '9876543210', name: 'Rahul Sharma', idType: 'Aadhaar', idNumber: 'XXXX-XXXX-4821', city: 'Delhi', visits: 4 },
   { phone: '9829011223', name: 'Meena Verma', idType: 'Passport', idNumber: 'P-8941203', city: 'Mumbai', visits: 2 },
-  { phone: '9988776655', name: 'Vikram Singh', idType: 'Driving Licence', idNumber: 'RJ14-20190042', city: 'Udaipur', visits: 3 },
+  { phone: '9988776655', name: 'Vikram Singh', idType: 'Driving Licence', idNumber: 'DL-20190042', city: 'Pune', visits: 3 },
   { phone: '9711223344', name: 'Ananya Gupta', idType: 'Aadhaar', idNumber: 'XXXX-XXXX-9104', city: 'Gurgaon', visits: 1 },
 ];
 
@@ -125,7 +125,7 @@ export const INITIAL_BOOKINGS: Booking[] = [
     guestName: 'Vikram Singh',
     guestPhone: '9988776655',
     idType: 'Driving Licence',
-    idNumber: 'RJ14-20190042',
+    idNumber: 'DL-20190042',
     idPhotoUploaded: true,
     checkInDate: '2026-12-11',
     checkOutDate: tomorrow,
@@ -210,7 +210,7 @@ export const INITIAL_BOOKINGS: Booking[] = [
     roomId: 'r202',
     roomNumber: '202',
     roomCategory: 'Deluxe',
-    guestName: 'Jaipur Textiles Group',
+    guestName: 'Horizon Corporate Group',
     guestPhone: '9414011122',
     idType: 'Aadhaar',
     idNumber: 'GSTIN-08AAACJ1234F1Z5',
@@ -411,7 +411,7 @@ export const INITIAL_RATE_OVERRIDES: RateOverride[] = [
   },
   {
     id: 'ro-2',
-    label: 'Weekend Jaipur Peak',
+    label: 'Weekend Peak',
     dateRange: 'Fri – Sun',
     category: 'Suite',
     rate: 4200,

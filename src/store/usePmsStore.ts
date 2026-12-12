@@ -64,11 +64,11 @@ function getInitialState(): PmsState {
   return {
     hotelProfile: {
       name: 'Hotel Nexa',
-      city: 'Jaipur',
+      city: 'Metro City',
       gstin: '08AABCH1234F1Z5',
       upiId: 'hotelnexa@upi',
-      upiName: 'Hotel Nexa Jaipur',
-      phone: '9057703502',
+      upiName: 'Hotel Nexa',
+      phone: '',
       logoDataUrl: '',
       checkInTime: '12:00 PM',
       checkOutTime: '11:00 AM',
@@ -224,7 +224,7 @@ export function usePmsStore(userId?: string) {
               name: payload.guestName.trim(),
               idType: payload.idType,
               idNumber: payload.idNumber.trim() || 'PENDING-ID',
-              city: 'Jaipur',
+              city: 'Metro City',
               visits: 1,
             },
             ...prev.guests,

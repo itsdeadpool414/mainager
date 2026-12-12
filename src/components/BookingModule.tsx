@@ -112,7 +112,7 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
               MODULE 1 · DIRECT QR / LINK BOOKING
             </span>
             <h2 className="mt-1 text-xl font-bold text-[#0b2243]">
-              Hotel Nexa, Jaipur — 0% Commission Booking
+              {hotelProfile.name} — 0% Commission Booking
             </h2>
             <p className="text-xs text-slate-500">
               No app download needed. UPI advance goes directly to hotel bank account.
@@ -251,7 +251,7 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
             <button
               type="button"
               onClick={() => {
-                navigator.clipboard?.writeText('https://aadant28.in/book/hotel-nexa-jaipur');
+                navigator.clipboard?.writeText(`${window.location.origin}/?book=direct`);
                 setCopied(true);
                 setTimeout(() => setCopied(false), 1800);
               }}

@@ -35,7 +35,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onContinueDemo }) => {
           await supabase.from('properties').insert({
             owner_id: data.user.id,
             name: hotelName.trim() || 'My Hotel',
-            city: city.trim() || 'Jaipur',
+            city: city.trim() || 'Metro City',
             upi_id: upiId.trim() || 'hotel@upi',
             upi_name: hotelName.trim() || 'My Hotel',
           });
@@ -50,7 +50,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onContinueDemo }) => {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F0F7FF] p-4">
+    <div className="hero-3d-shell flex min-h-screen items-center justify-center p-4">
       <div className="w-full max-w-md rounded-2xl border border-blue-100 bg-white p-6 shadow-md">
         <div className="text-center">
           <h1 className="font-display text-2xl font-extrabold text-gray-900">

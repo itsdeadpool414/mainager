@@ -12,7 +12,7 @@ const MENU_ITEMS = [
   { id: 'm1', name: 'Masala Chai', price: 60, category: 'Beverages' },
   { id: 'm2', name: 'Extra Bath Towel', price: 0, category: 'Amenities' },
   { id: 'm3', name: 'Mineral Water 1L', price: 30, category: 'Beverages' },
-  { id: 'm4', name: 'Veg Thali (Jaipur Special)', price: 240, category: 'Food' },
+  { id: 'm4', name: 'Veg Thali (Chef Special)', price: 240, category: 'Food' },
   { id: 'm5', name: 'Paneer Butter Masala + 2 Naan', price: 320, category: 'Food' },
   { id: 'm6', name: 'Room Cleaning Request', price: 0, category: 'Service' },
 ];
@@ -76,7 +76,7 @@ export const RoomQrModule: React.FC<RoomQrModuleProps> = ({
         {/* Printable Room QR Card */}
         <div className="mt-5 rounded-2xl bg-[#0b2243] p-5 text-center text-white">
           <p className="font-mono text-xs uppercase tracking-widest text-blue-300">
-            HOTEL NEXA · JAIPUR
+            HOTEL NEXA · PMS
           </p>
           <h3 className="mt-1 text-2xl font-extrabold">ROOM {room?.number}</h3>
           <div className="mx-auto my-4 flex h-32 w-32 items-center justify-center rounded-2xl bg-white text-[#0b2243]">

@@ -32,7 +32,7 @@ export async function fetchOrCreateProperty(userId: string): Promise<{
   if (!prop) {
     const { data: created } = await supabase
       .from('properties')
-      .insert({ owner_id: userId, name: 'My Hotel', city: 'Jaipur' })
+      .insert({ owner_id: userId, name: 'My Hotel', city: 'Metro City' })
       .select('*')
       .single();
     prop = created;
@@ -45,7 +45,7 @@ export async function fetchOrCreateProperty(userId: string): Promise<{
     smartPricingEnabled: Boolean(prop.smart_pricing_enabled ?? true),
     profile: {
       name: (prop.name as string) || 'My Hotel',
-      city: (prop.city as string) || 'Jaipur',
+      city: (prop.city as string) || 'Metro City',
       gstin: (prop.gstin as string) || '',
       upiId: (prop.upi_id as string) || '',
       upiName: (prop.upi_name as string) || '',

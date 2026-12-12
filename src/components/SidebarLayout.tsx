@@ -363,7 +363,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
   );
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-gray-900">
+    <div className="hero-3d-shell min-h-screen">
       {/* Mobile Top Bar */}
       <header className="no-print sticky top-0 z-30 flex items-center justify-between border-b border-gray-200 bg-white px-4 py-2.5 md:hidden">
         <button

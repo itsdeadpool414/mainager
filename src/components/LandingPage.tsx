@@ -117,7 +117,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
   };
 
   return (
-    <div className="min-h-screen bg-[#f0f7ff] text-[#0b2243]">
+    <div className="blueprint-grid min-h-screen text-white">
       {/* Sticky Navy Header */}
       <header className="sticky top-0 z-30 border-b border-blue-900/50 bg-[#0b2243]/95 text-white backdrop-blur">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
@@ -293,32 +293,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
       </section>
 
       {/* Pricing & Trial Strip */}
-      <section id="pricing" className="mx-auto max-w-6xl px-4 py-12">
-        <div className="rounded-2xl border border-blue-100 bg-white p-6 shadow-sm sm:p-8">
+      <section id="pricing" className="mx-auto max-w-6xl px-4 pb-16 pt-4">
+        <div className="rounded-3xl border border-blue-400/25 bg-[#0a1d3a]/90 p-6 shadow-2xl backdrop-blur sm:p-8">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <span className="rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">
+              <span className="rounded-full border border-emerald-400/30 bg-emerald-500/20 px-3 py-1 text-xs font-bold text-emerald-300">
                 PEHLA MAHINA FREE · KOI CARD NAHI
               </span>
-              <h2 className="mt-2 text-2xl font-extrabold text-[#0b2243]">
+              <h2 className="mt-2 text-2xl font-extrabold text-white">
                 Simple Pricing — ₹999/month or ₹7,999/year
               </h2>
-              <p className="mt-1 text-sm text-slate-600">
-                All 26 hotel modules included. Direct UPI &amp; WhatsApp links with 0% commission.
+              <p className="mt-1 text-sm text-blue-200">
+                All 26 hotel modules + Restaurant, Billiard &amp; Gym dashboards included. Direct UPI with 0% commission.
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
-              <a
-                href={`https://wa.me/91${hotelProfile.phone || '9057703502'}?text=HOTEL`}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-bold text-white hover:bg-emerald-700"
-              >
-                <MessageCircle className="h-4 w-4" /> WhatsApp: 90577 03502
-              </a>
               <button
                 onClick={() => onEnterDashboard(vertical)}
-                className="inline-flex items-center gap-2 rounded-xl bg-[#0b2243] px-5 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#1E6FD9] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#1558B0]"
               >
                 Open {current.label} App <ArrowRight className="h-4 w-4" />
               </button>

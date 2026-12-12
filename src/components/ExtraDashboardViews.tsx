@@ -42,7 +42,7 @@ export const GroupBookingsView: React.FC = () => {
   const [groups, setGroups] = usePersistedState('pms_groups_v1', [
     {
       id: 'grp-1',
-      title: 'Jaipur Textiles Corporate Meet',
+      title: 'Horizon Corporate Meet',
       gstin: '08AAACJ1234F1Z5',
       rooms: '202, 204, 206',
       dates: '12 Dec – 14 Dec 2026',
@@ -255,7 +255,7 @@ export const AllPropertiesView: React.FC<{
         <div className="flex items-center gap-2.5">
           <Building2 className="h-5 w-5 text-[#1E6FD9]" />
           <div>
-            <h3 className="text-base font-bold text-gray-900">Hotel Nexa, Jaipur (Main Property)</h3>
+            <h3 className="text-base font-bold text-gray-900">Hotel Nexa (Main Property)</h3>
             <p className="text-xs text-gray-500">
               Occupied {occupiedCount}/{totalRooms} ({occupancyPct}%)
             </p>
@@ -502,7 +502,7 @@ export const BranchesView: React.FC = () => (
         <div className="flex items-center gap-2.5">
           <GitBranch className="h-5 w-5 text-[#1E6FD9]" />
           <div>
-            <p className="text-sm font-bold text-gray-900">Hotel Nexa, Jaipur</p>
+            <p className="text-sm font-bold text-gray-900">Hotel Nexa</p>
             <p className="text-xs text-gray-500">Main · 20 Rooms · You are here</p>
           </div>
         </div>
@@ -703,7 +703,7 @@ export const SubscriptionView: React.FC = () => (
         </div>
       </div>
       <span className="rounded-full bg-white px-3 py-1 text-xs font-bold text-emerald-700">
-        WhatsApp: 90577 03502
+        0% Commission · Instant Setup
       </span>
     </div>
 

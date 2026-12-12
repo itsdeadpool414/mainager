@@ -70,7 +70,7 @@ export const OwnerControlModule: React.FC<OwnerControlModuleProps> = ({
           <p className="mt-1 text-2xl font-extrabold text-[#0b2243]">
             {occupiedCount}/{totalRooms} ({occupancyPct}%)
           </p>
-          <p className="mt-1 text-xs font-semibold text-blue-700">Hotel Nexa, Jaipur</p>
+          <p className="mt-1 text-xs font-semibold text-blue-700">Live Room Inventory</p>
         </div>
         <div className="rounded-2xl border border-blue-100 bg-white p-4 shadow-sm">
           <p className="text-xs font-semibold text-slate-500">Month Income</p>

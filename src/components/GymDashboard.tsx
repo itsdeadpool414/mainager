@@ -122,7 +122,7 @@ export const GymDashboard: React.FC<{
   const atRisk = members.filter((m) => m.daysAbsent >= 7 || m.daysLeft <= 3);
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-gray-900">
+    <div className="hero-3d-shell min-h-screen">
       <header className="sticky top-0 z-30 border-b border-gray-200 bg-white px-4 py-3">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
