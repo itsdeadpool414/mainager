@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import {
   Booking,
   GuestProfile,
@@ -25,6 +25,12 @@ import {
   INITIAL_STAFF,
   INITIAL_STOCK,
 } from './seedData';
+import { isSupabaseConfigured, supabase } from '../lib/supabase';
+import {
+  fetchAllPropertyEntities,
+  fetchOrCreateProperty,
+  subscribePropertyRealtime,
+} from '../lib/pmsApi';
 
 interface PmsState {
   hotelProfile: HotelProfile;
@@ -84,8 +90,41 @@ function getInitialState(): PmsState {
   };
 }
 
-export function usePmsStore() {
+export function usePmsStore(userId?: string) {
   const [state, setState] = useState<PmsState>(getInitialState);
+  const [propertyId, setPropertyId] = useState<string | null>(null);
+
+  const refreshFromCloud = useCallback(async (pid: string) => {
+    const entities = await fetchAllPropertyEntities(pid);
+    if (!entities) return;
+    setState((prev) => ({ ...prev, ...entities }));
+  }, []);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !userId) return;
+    let unsub = () => {};
+    let active = true;
+
+    (async () => {
+      const prop = await fetchOrCreateProperty(userId);
+      if (!prop || !active) return;
+      setPropertyId(prop.propertyId);
+      setState((prev) => ({
+        ...prev,
+        hotelProfile: prop.profile,
+        smartPricingEnabled: prop.smartPricingEnabled,
+      }));
+      await refreshFromCloud(prop.propertyId);
+      unsub = subscribePropertyRealtime(prop.propertyId, () => {
+        void refreshFromCloud(prop.propertyId);
+      });
+    })();
+
+    return () => {
+      active = false;
+      unsub();
+    };
+  }, [userId, refreshFromCloud]);
 
   useEffect(() => {
     try {
@@ -209,6 +248,29 @@ export function usePmsStore() {
       };
     });
 
+    if (propertyId && supabase) {
+      void supabase.from('bookings').insert({
+        property_id: propertyId,
+        room_id: room.id,
+        room_number: room.number,
+        room_category: room.category,
+        guest_name: newBooking.guestName,
+        guest_phone: newBooking.guestPhone,
+        id_type: newBooking.idType,
+        id_number: newBooking.idNumber,
+        check_in_date: newBooking.checkInDate,
+        check_out_date: newBooking.checkOutDate,
+        nights: newBooking.nights,
+        source: newBooking.source,
+        status: newBooking.status,
+        advance_paid: newBooking.advancePaid,
+        folio: newBooking.folio,
+      });
+      if (payload.immediateCheckIn) {
+        void supabase.from('rooms').update({ status: 'occupied' }).eq('id', room.id);
+      }
+    }
+
     return { ok: true, booking: newBooking };
   };
 
@@ -303,6 +365,9 @@ export function usePmsStore() {
       ...prev,
       rooms: prev.rooms.map((r) => (r.id === roomId ? { ...r, status } : r)),
     }));
+    if (propertyId && supabase) {
+      void supabase.from('rooms').update({ status }).eq('id', roomId);
+    }
   };
 
   const toggleSmartPricing = () => {
@@ -510,6 +575,22 @@ export function usePmsStore() {
       ...prev,
       hotelProfile: { ...prev.hotelProfile, ...patch },
     }));
+    if (propertyId && supabase) {
+      void supabase
+        .from('properties')
+        .update({
+          name: patch.name,
+          city: patch.city,
+          gstin: patch.gstin,
+          upi_id: patch.upiId,
+          upi_name: patch.upiName,
+          phone: patch.phone,
+          logo_url: patch.logoDataUrl,
+          check_in_time: patch.checkInTime,
+          check_out_time: patch.checkOutTime,
+        })
+        .eq('id', propertyId);
+    }
   };
 
   return {

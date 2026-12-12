@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ActiveTab, Language, UserRole } from './types/pms';
 import { usePmsStore } from './store/usePmsStore';
+import { isSupabaseConfigured, supabase } from './lib/supabase';
+import { AuthScreen } from './components/AuthScreen';
 import { SidebarLayout } from './components/SidebarLayout';
 import { RoomsBoardModule } from './components/RoomsBoardModule';
 import { RoomsSetupModule } from './components/RoomsSetupModule';
@@ -26,12 +28,32 @@ import {
 } from './components/ExtraDashboardViews';
 
 export function App() {
-  const store = usePmsStore();
+  const [userId, setUserId] = useState<string | undefined>(undefined);
+  const [demoBypass, setDemoBypass] = useState(false);
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return;
+    void supabase.auth.getSession().then(({ data }) => {
+      setUserId(data.session?.user.id);
+    });
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserId(session?.user.id);
+    });
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const store = usePmsStore(userId);
   const [activeTab, setActiveTab] = useState<ActiveTab>('board');
   const [lang, setLang] = useState<Language>('en');
   const [role, setRole] = useState<UserRole>('owner');
   const [quickRoomId, setQuickRoomId] = useState<string | undefined>(undefined);
   const [selectedBookingId, setSelectedBookingId] = useState<string | undefined>(undefined);
+
+  if (isSupabaseConfigured && !userId && !demoBypass) {
+    return <AuthScreen onContinueDemo={() => setDemoBypass(true)} />;
+  }
 
   const pendingServices = store.state.services.filter((s) => s.status !== 'done').length;
   const cleaningCount = store.state.rooms.filter((r) => r.status === 'cleaning').length;
