@@ -159,7 +159,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
               <span className="text-[#1E6FD9]">28</span>
             ) : (
               <>
-                AADANT<span className="text-[#1E6FD9]">28</span>
+                main<span className="text-[#3b82f6]">ager</span>
               </>
             )}
           </span>
@@ -370,7 +370,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
           onClick={() => handleNavClick('board')}
           className="font-display text-lg font-extrabold tracking-tight text-gray-900"
         >
-          AADANT<span className="text-[#1E6FD9]">28</span>
+          main<span className="text-[#3b82f6]">ager</span>
         </button>
 
         <div className="flex items-center gap-2">
@@ -435,7 +435,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
           <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl">
             <div className="flex items-center justify-between">
               <h3 className="text-base font-bold text-gray-900">
-                AADANT28 Hotel Walkthrough (Hindi)
+                mainager Quick Walkthrough
               </h3>
               <button
                 onClick={() => setVideoOpen(false)}
@@ -449,19 +449,11 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
               online.
             </p>
             <div className="mt-4 flex justify-end gap-2">
-              <a
-                href="https://youtu.be/auZ3pS38_TY"
-                target="_blank"
-                rel="noreferrer"
-                className="rounded-xl bg-[#1E6FD9] px-4 py-2 text-xs font-bold text-white hover:bg-[#1558B0]"
-              >
-                Watch on YouTube
-              </a>
               <button
                 onClick={() => setVideoOpen(false)}
-                className="rounded-xl border border-gray-200 px-4 py-2 text-xs font-semibold text-gray-700"
+                className="rounded-xl bg-[#1E6FD9] px-4 py-2 text-xs font-bold text-white hover:bg-[#1558B0]"
               >
-                Close
+                Got it
               </button>
             </div>
           </div>

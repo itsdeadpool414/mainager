@@ -123,7 +123,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5">
           <div className="flex items-center gap-2.5">
             <span className="font-display text-xl font-extrabold tracking-tight">
-              AADANT<span className="text-[#3b82f6]">28</span>
+              main<span className="text-[#3b82f6]">ager</span>
             </span>
             <span className="hidden rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold text-blue-200 sm:inline-block">
               {hotelProfile.name}
@@ -221,12 +221,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
                   Open {current.label} Dashboard <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
-                  href="https://youtu.be/auZ3pS38_TY"
-                  target="_blank"
-                  rel="noreferrer"
+                  href="#pricing"
                   className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-white/5 px-4 py-3 text-sm font-bold text-white hover:bg-white/10"
                 >
-                  <Play className="h-4 w-4 fill-white" /> Watch Hindi Tour
+                  <Play className="h-4 w-4 fill-white" /> View Plans &amp; Trial
                 </a>
               </div>
             </div>

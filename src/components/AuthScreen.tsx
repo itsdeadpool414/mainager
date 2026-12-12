@@ -54,7 +54,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onContinueDemo }) => {
       <div className="w-full max-w-md rounded-2xl border border-blue-100 bg-white p-6 shadow-md">
         <div className="text-center">
           <h1 className="font-display text-2xl font-extrabold text-gray-900">
-            AADANT<span className="text-[#1E6FD9]">28</span> HOTEL PMS
+            main<span className="text-[#3b82f6]">ager</span> HOTEL PMS
           </h1>
           <p className="mt-1 text-xs text-gray-500">
             1 System, Poora Hotel Aapke Phone Par · Cloud Sync

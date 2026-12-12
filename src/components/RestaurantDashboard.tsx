@@ -63,7 +63,7 @@ export const RestaurantDashboard: React.FC<{ onGoHome: () => void; onSwitchVerti
   const [tab, setTab] = useState<'tables' | 'kot' | 'qr_menu'>('tables');
   const [tables, setTables] = useState<RestroTable[]>(() => {
     try {
-      const raw = localStorage.getItem('aadant_restro_tables_v1');
+      const raw = localStorage.getItem('mainager_restro_tables_v1');
       return raw ? (JSON.parse(raw) as RestroTable[]) : INITIAL_TABLES;
     } catch {
       return INITIAL_TABLES;
@@ -71,14 +71,14 @@ export const RestaurantDashboard: React.FC<{ onGoHome: () => void; onSwitchVerti
   });
   const [kots, setKots] = useState<KotTicket[]>(() => {
     try {
-      const raw = localStorage.getItem('aadant_restro_kots_v1');
+      const raw = localStorage.getItem('mainager_restro_kots_v1');
       return raw ? (JSON.parse(raw) as KotTicket[]) : INITIAL_KOTS;
     } catch {
       return INITIAL_KOTS;
     }
   });
   const [todaySales, setTodaySales] = useState<number>(() => {
-    const raw = localStorage.getItem('aadant_restro_sales_v1');
+    const raw = localStorage.getItem('mainager_restro_sales_v1');
     return raw ? Number(raw) : 18450;
   });
   const [selectedTableId, setSelectedTableId] = useState('t2');
@@ -86,13 +86,13 @@ export const RestaurantDashboard: React.FC<{ onGoHome: () => void; onSwitchVerti
   const [toast, setToast] = useState('');
 
   useEffect(() => {
-    localStorage.setItem('aadant_restro_tables_v1', JSON.stringify(tables));
+    localStorage.setItem('mainager_restro_tables_v1', JSON.stringify(tables));
   }, [tables]);
   useEffect(() => {
-    localStorage.setItem('aadant_restro_kots_v1', JSON.stringify(kots));
+    localStorage.setItem('mainager_restro_kots_v1', JSON.stringify(kots));
   }, [kots]);
   useEffect(() => {
-    localStorage.setItem('aadant_restro_sales_v1', String(todaySales));
+    localStorage.setItem('mainager_restro_sales_v1', String(todaySales));
   }, [todaySales]);
 
   const tableSubtotal = (t: RestroTable) =>
@@ -161,7 +161,7 @@ export const RestaurantDashboard: React.FC<{ onGoHome: () => void; onSwitchVerti
             </button>
             <div>
               <h1 className="font-display text-lg font-extrabold text-gray-900">
-                AADANT<span className="text-[#1E6FD9]">28</span> · Restaurant POS &amp; KOT
+                main<span className="text-[#3b82f6]">ager</span> · Restaurant POS &amp; KOT
               </h1>
               <p className="text-xs text-gray-500">Spice Garden · QR Menu + Kitchen Display</p>
             </div>

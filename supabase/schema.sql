@@ -1,4 +1,4 @@
--- AADANT28-style Hotel PMS — Complete Supabase Schema, RLS & Storage
+-- mainager Hotel PMS — Complete Supabase Schema, RLS & Storage
 
 -- 1. Properties
 create table if not exists public.properties (

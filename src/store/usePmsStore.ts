@@ -50,7 +50,7 @@ interface PmsState {
   dueBase: number;
 }
 
-const STORAGE_KEY = 'aadant28_hotel_nexa_pms_v1';
+const STORAGE_KEY = 'mainager_hotel_nexa_pms_v1';
 
 function getInitialState(): PmsState {
   try {

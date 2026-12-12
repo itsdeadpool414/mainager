@@ -38,7 +38,7 @@ export const GymDashboard: React.FC<{
   const [tab, setTab] = useState<'members' | 'gate' | 'retention' | 'classes'>('members');
   const [members, setMembers] = useState<GymMember[]>(() => {
     try {
-      const raw = localStorage.getItem('aadant_gym_members_v1');
+      const raw = localStorage.getItem('mainager_gym_members_v1');
       return raw ? (JSON.parse(raw) as GymMember[]) : INITIAL_MEMBERS;
     } catch {
       return INITIAL_MEMBERS;
@@ -51,7 +51,7 @@ export const GymDashboard: React.FC<{
   const [gateResult, setGateResult] = useState<{ ok: boolean; msg: string } | null>(null);
 
   useEffect(() => {
-    localStorage.setItem('aadant_gym_members_v1', JSON.stringify(members));
+    localStorage.setItem('mainager_gym_members_v1', JSON.stringify(members));
   }, [members]);
 
   const planRates: Record<GymMember['plan'], { fee: number; days: number }> = {
@@ -134,7 +134,7 @@ export const GymDashboard: React.FC<{
             </button>
             <div>
               <h1 className="font-display text-lg font-extrabold text-gray-900">
-                AADANT<span className="text-[#1E6FD9]">28</span> · Gym &amp; Fitness
+                main<span className="text-[#3b82f6]">ager</span> · Gym &amp; Fitness
               </h1>
               <p className="text-xs text-gray-500">QR Gate Attendance · Plans · Retention Alerts</p>
             </div>

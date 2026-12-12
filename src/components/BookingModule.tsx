@@ -99,7 +99,7 @@ export const BookingModule: React.FC<BookingModuleProps> = ({
   )}&am=${advancePaid}&cu=INR`;
 
   const whatsappText = confirmed
-    ? `Namaste ${confirmed.guestName} ji! 🙏\nYour booking at *${hotelProfile.name}, ${hotelProfile.city}* is CONFIRMED.\nRoom: *${confirmed.roomNumber} (${confirmed.roomCategory})*\nCheck-in: ${confirmed.checkInDate} | Check-out: ${confirmed.checkOutDate}\nUPI Advance Paid: ₹${confirmed.advancePaid} to ${hotelProfile.upiId} (0% Commission)\nPre check-in link: https://aadant28.in/checkin/${confirmed.id}`
+    ? `Namaste ${confirmed.guestName} ji! 🙏\nYour booking at *${hotelProfile.name}, ${hotelProfile.city}* is CONFIRMED.\nRoom: *${confirmed.roomNumber} (${confirmed.roomCategory})*\nCheck-in: ${confirmed.checkInDate} | Check-out: ${confirmed.checkOutDate}\nUPI Advance Paid: ₹${confirmed.advancePaid} to ${hotelProfile.upiId} (0% Commission)\nPre check-in link: ${window.location.origin}/?checkin=${confirmed.id}`
     : '';
 
   return (

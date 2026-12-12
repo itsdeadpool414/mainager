@@ -83,7 +83,7 @@ export const BilliardDashboard: React.FC<{
 }> = ({ onGoHome, onSwitchVertical }) => {
   const [tables, setTables] = useState<BilliardTable[]>(() => {
     try {
-      const raw = localStorage.getItem('aadant_billiard_tables_v1');
+      const raw = localStorage.getItem('mainager_billiard_tables_v1');
       return raw ? (JSON.parse(raw) as BilliardTable[]) : INITIAL_TABLES;
     } catch {
       return INITIAL_TABLES;
@@ -100,7 +100,7 @@ export const BilliardDashboard: React.FC<{
   }, []);
 
   useEffect(() => {
-    localStorage.setItem('aadant_billiard_tables_v1', JSON.stringify(tables));
+    localStorage.setItem('mainager_billiard_tables_v1', JSON.stringify(tables));
   }, [tables]);
 
   const startTable = (id: string) => {
@@ -182,7 +182,7 @@ export const BilliardDashboard: React.FC<{
             </button>
             <div>
               <h1 className="font-display text-lg font-extrabold text-gray-900">
-                AADANT<span className="text-[#1E6FD9]">28</span> · Billiard &amp; Snooker Club
+                main<span className="text-[#3b82f6]">ager</span> · Billiard &amp; Snooker Club
               </h1>
               <p className="text-xs text-gray-500">Live Timers · Fair Split-Bill · Cafe Tab</p>
             </div>
