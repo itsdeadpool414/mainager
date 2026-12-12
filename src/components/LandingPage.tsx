@@ -106,7 +106,15 @@ const VERTICALS: Record<
 
 export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterDashboard }) => {
   const [vertical, setVertical] = useState<BusinessVertical>('hotel');
+  const [tilt, setTilt] = useState({ rx: 6, ry: -8 });
   const current = VERTICALS[vertical];
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: Math.round(-y * 16), ry: Math.round(x * 18) });
+  };
 
   return (
     <div className="min-h-screen bg-[#f0f7ff] text-[#0b2243]">
@@ -223,9 +231,24 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
               </div>
             </div>
 
-            {/* Live Preview Card */}
-            <div className="lg:col-span-6">
-              <div className="rounded-2xl border border-white/15 bg-[#0a1d3a]/90 p-5 shadow-2xl">
+            {/* Live 3D Spatial Preview Card */}
+            <div
+              className="perspective-1200 lg:col-span-6"
+              onMouseMove={handleMouseMove}
+              onMouseLeave={() => setTilt({ rx: 6, ry: -8 })}
+            >
+              <div
+                style={{
+                  transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
+                  transition: 'transform 0.18s ease-out',
+                }}
+                className="preserve-3d relative rounded-3xl border border-blue-400/25 bg-gradient-to-br from-[#0f2e57]/95 via-[#0a1d3a]/95 to-[#061224]/95 p-5 shadow-[0_30px_70px_-15px_rgba(0,0,0,0.6)]"
+              >
+                {/* Floating 3D HUD Pill */}
+                <div className="animate-float-3d pointer-events-none absolute -right-3 -top-4 hidden rounded-2xl border border-emerald-400/40 bg-emerald-500/90 px-3.5 py-2 text-[11px] font-extrabold text-white shadow-xl backdrop-blur sm:block">
+                  0% Commission · Live 3D
+                </div>
+
                 <div className="flex items-center justify-between border-b border-white/10 pb-3">
                   <span className="font-mono text-xs font-bold text-blue-300">
                     {current.previewTitle}
@@ -239,11 +262,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
                   {current.tiles.map((tile) => (
                     <div
                       key={tile.title}
-                      className={`rounded-xl border p-3 ${tile.color}`}
+                      className={`rounded-2xl border p-3.5 shadow-lg transition hover:-translate-y-1 ${tile.color}`}
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span className="truncate text-xs font-bold text-white">{tile.title}</span>
-                        <span className="rounded bg-black/20 px-1.5 py-0.5 text-[10px] font-bold">
+                        <span className="rounded bg-black/25 px-1.5 py-0.5 text-[10px] font-bold">
                           {tile.status}
                         </span>
                       </div>
@@ -252,7 +275,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
                   ))}
                 </div>
 
-                <div className="mt-4 flex items-center justify-between rounded-xl bg-white/5 px-3.5 py-2.5 text-xs">
+                <div className="mt-4 flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-3.5 py-2.5 text-xs">
                   <span className="text-blue-200">
                     Ready to manage <strong className="text-white">{hotelProfile.name}</strong>?
                   </span>

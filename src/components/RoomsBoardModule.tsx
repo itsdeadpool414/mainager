@@ -57,6 +57,7 @@ export const RoomsBoardModule: React.FC<RoomsBoardModuleProps> = ({
   onOpenBilling,
 }) => {
   const [filter, setFilter] = useState<'all' | RoomStatus>('all');
+  const [is3dView, setIs3dView] = useState(false);
   const [newLabel, setNewLabel] = useState('');
   const [newRange, setNewRange] = useState('Sat – Sun');
   const [newCat, setNewCat] = useState<RoomCategory>('Deluxe');
@@ -103,6 +104,16 @@ export const RoomsBoardModule: React.FC<RoomsBoardModuleProps> = ({
           </div>
 
           <div className="flex flex-wrap gap-2">
+            <button
+              onClick={() => setIs3dView(!is3dView)}
+              className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                is3dView
+                  ? 'bg-[#1E6FD9] text-white shadow-sm'
+                  : 'border border-blue-200 bg-blue-50 text-[#1E6FD9] hover:bg-blue-100'
+              }`}
+            >
+              {is3dView ? '3D Isometric ON' : '3D Floor View'}
+            </button>
             {(['all', 'available', 'occupied', 'cleaning', 'maintenance'] as const).map((key) => (
               <button
                 key={key}
@@ -121,20 +132,25 @@ export const RoomsBoardModule: React.FC<RoomsBoardModuleProps> = ({
           </div>
         </div>
 
-        {/* Room Grid */}
-        <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
-          {filteredRooms.map((room) => {
-            const style = STATUS_STYLES[room.status];
-            const activeBooking = room.currentBookingId
-              ? bookings.find((b) => b.id === room.currentBookingId)
-              : undefined;
-            const effectiveRate = getEffectiveRate(room.category, room.baseRate);
+        {/* Room Grid (supports 3D Isometric Floor View) */}
+        <div className="perspective-1200">
+          <div
+            className={`mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5 ${
+              is3dView ? 'iso-board-3d rounded-2xl bg-[#f0f7ff]/70 p-4' : ''
+            }`}
+          >
+            {filteredRooms.map((room) => {
+              const style = STATUS_STYLES[room.status];
+              const activeBooking = room.currentBookingId
+                ? bookings.find((b) => b.id === room.currentBookingId)
+                : undefined;
+              const effectiveRate = getEffectiveRate(room.category, room.baseRate);
 
-            return (
-              <div
-                key={room.id}
-                className={`flex flex-col justify-between rounded-xl border p-3.5 transition ${style.card}`}
-              >
+              return (
+                <div
+                  key={room.id}
+                  className={`card-3d-depth flex flex-col justify-between rounded-xl border p-3.5 transition ${style.card}`}
+                >
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-mono text-base font-bold text-[#0b2243]">
@@ -202,6 +218,7 @@ export const RoomsBoardModule: React.FC<RoomsBoardModuleProps> = ({
               </div>
             );
           })}
+          </div>
         </div>
       </div>
 
