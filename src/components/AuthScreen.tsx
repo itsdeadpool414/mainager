@@ -45,9 +45,20 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onContinueDemo }) => {
         const { error: signInErr } = await supabase.auth.signInWithPassword({ email, password });
         if (signInErr) throw signInErr;
       } else {
-        const { data, error: signUpErr } = await supabase.auth.signUp({ email, password });
+        const { data, error: signUpErr } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: window.location.origin,
+            data: {
+              hotel_name: hotelName.trim() || 'My Hotel',
+              city: city.trim() || 'Metro City',
+              upi_id: upiId.trim() || 'hotel@upi',
+            },
+          },
+        });
         if (signUpErr) throw signUpErr;
-        if (data.user) {
+        if (data.user && data.session) {
           await supabase.from('properties').insert({
             owner_id: data.user.id,
             name: hotelName.trim() || 'My Hotel',
@@ -56,7 +67,11 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onContinueDemo }) => {
             upi_name: hotelName.trim() || 'My Hotel',
           });
         }
-        setInfo('Account created! Check your email to confirm (if required) or sign in.');
+        setInfo(
+          data.session
+            ? 'Account created and signed in!'
+            : 'Account created! Check your email inbox to confirm your email, then log in.'
+        );
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Authentication failed');
