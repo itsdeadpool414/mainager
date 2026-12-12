@@ -2,10 +2,10 @@ import React, { useState } from 'react';
 import {
   ArrowRight,
   BedDouble,
+  Bell,
   CheckCircle2,
   CircleDot,
   Dumbbell,
-  MessageCircle,
   Play,
   QrCode,
   ShieldCheck,
@@ -107,6 +107,14 @@ const VERTICALS: Record<
 export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterDashboard }) => {
   const [vertical, setVertical] = useState<BusinessVertical>('hotel');
   const [tilt, setTilt] = useState({ rx: 6, ry: -8 });
+  const [notifOpen, setNotifOpen] = useState(false);
+  const [notifications, setNotifications] = useState([
+    { id: 'n1', title: 'Room 104 · Masala Chai ×2', meta: 'Hotel Room Service · 2m ago', target: 'hotel' as BusinessVertical, unread: true },
+    { id: 'n2', title: 'Room 101 · ₹500 Discount Approval', meta: 'Owner Control · Pending', target: 'hotel' as BusinessVertical, unread: true },
+    { id: 'n3', title: 'Table 4 · KOT #049 New Order', meta: 'Restaurant POS · 1m ago', target: 'restaurant' as BusinessVertical, unread: true },
+    { id: 'n4', title: 'Pool 1 · ₹180 Payment to Confirm', meta: 'Billiard Club · Counter', target: 'billiard' as BusinessVertical, unread: false },
+  ]);
+  const unreadCount = notifications.filter((n) => n.unread).length;
   const current = VERTICALS[vertical];
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
@@ -147,7 +155,62 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
             </a>
           </nav>
 
-          <div className="flex items-center gap-2">
+          <div className="relative flex items-center gap-2">
+            {/* Notification Bell on Main Header */}
+            <button
+              onClick={() => setNotifOpen(!notifOpen)}
+              aria-label="Notifications"
+              className="relative rounded-xl border border-white/20 bg-white/5 p-2 text-blue-100 transition hover:bg-white/15 hover:text-white"
+            >
+              <Bell className="h-4 w-4" />
+              {unreadCount > 0 && (
+                <span className="absolute -right-1 -top-1 flex h-4 w-4 items-center justify-center rounded-full bg-rose-500 text-[10px] font-extrabold text-white shadow">
+                  {unreadCount}
+                </span>
+              )}
+            </button>
+
+            {notifOpen && (
+              <div className="absolute right-0 top-12 z-50 w-80 rounded-2xl border border-blue-400/25 bg-[#0a1d3a]/95 p-3 shadow-2xl backdrop-blur-md">
+                <div className="flex items-center justify-between border-b border-white/10 pb-2">
+                  <span className="text-xs font-bold text-white">Live Alerts ({unreadCount})</span>
+                  <button
+                    onClick={() =>
+                      setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })))
+                    }
+                    className="text-[11px] font-semibold text-blue-300 hover:text-white"
+                  >
+                    Mark all read
+                  </button>
+                </div>
+                <div className="mt-2 max-h-64 space-y-1.5 overflow-y-auto">
+                  {notifications.map((n) => (
+                    <button
+                      key={n.id}
+                      onClick={() => {
+                        setNotifications((prev) =>
+                          prev.map((x) => (x.id === n.id ? { ...x, unread: false } : x))
+                        );
+                        setNotifOpen(false);
+                        onEnterDashboard(n.target);
+                      }}
+                      className={`w-full rounded-xl border p-2.5 text-left transition ${
+                        n.unread
+                          ? 'border-blue-400/30 bg-blue-500/15 hover:bg-blue-500/25'
+                          : 'border-white/5 bg-white/5 hover:bg-white/10'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-bold text-white">{n.title}</span>
+                        {n.unread && <span className="h-2 w-2 shrink-0 rounded-full bg-blue-400" />}
+                      </div>
+                      <p className="mt-0.5 text-[11px] text-blue-200">{n.meta}</p>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
+
             <button
               onClick={() => onEnterDashboard(vertical)}
               className="rounded-xl border border-white/20 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-white/10"
