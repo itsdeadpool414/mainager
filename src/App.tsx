@@ -114,6 +114,13 @@ export function App() {
       hotelProfile={store.state.hotelProfile}
       onResetDemo={store.resetDemo}
       onGoHome={() => setShowLanding(true)}
+      onSignOut={() => {
+        setDemoBypass(false);
+        setUserId(undefined);
+        if (!isSupabaseConfigured) {
+          setShowLanding(true);
+        }
+      }}
       badges={{
         services: pendingServices,
         cleaning: cleaningCount,

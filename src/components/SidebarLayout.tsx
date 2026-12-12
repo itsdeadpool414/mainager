@@ -48,6 +48,7 @@ interface SidebarLayoutProps {
   hotelProfile: HotelProfile;
   onResetDemo: () => void;
   onGoHome?: () => void;
+  onSignOut?: () => void;
   badges: {
     services: number;
     cleaning: number;
@@ -74,6 +75,7 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
   hotelProfile,
   onResetDemo,
   onGoHome,
+  onSignOut,
   badges,
   children,
 }) => {
@@ -353,6 +355,9 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
                 onClick={() => {
                   if (supabase) {
                     void supabase.auth.signOut();
+                  }
+                  if (onSignOut) {
+                    onSignOut();
                   } else {
                     handleNavClick('subscribe');
                   }
