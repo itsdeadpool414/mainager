@@ -13,11 +13,11 @@ import {
 } from 'lucide-react';
 import { HotelProfile } from '../types/pms';
 
-type BusinessVertical = 'restaurant' | 'hotel' | 'billiard' | 'gym';
+export type BusinessVertical = 'restaurant' | 'hotel' | 'billiard' | 'gym';
 
 interface LandingPageProps {
   hotelProfile: HotelProfile;
-  onEnterDashboard: () => void;
+  onEnterDashboard: (vertical: BusinessVertical) => void;
 }
 
 const VERTICALS: Record<
@@ -141,16 +141,16 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
 
           <div className="flex items-center gap-2">
             <button
-              onClick={onEnterDashboard}
+              onClick={() => onEnterDashboard(vertical)}
               className="rounded-xl border border-white/20 px-3.5 py-1.5 text-xs font-bold text-white hover:bg-white/10"
             >
               Log in
             </button>
             <button
-              onClick={onEnterDashboard}
+              onClick={() => onEnterDashboard(vertical)}
               className="rounded-xl bg-[#1E6FD9] px-3.5 py-1.5 text-xs font-bold text-white hover:bg-[#1558B0]"
             >
-              Open Hotel PMS
+              Open {current.label} App
             </button>
           </div>
         </div>
@@ -207,10 +207,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
 
               <div className="mt-6 flex flex-wrap gap-3">
                 <button
-                  onClick={onEnterDashboard}
+                  onClick={() => onEnterDashboard(vertical)}
                   className="inline-flex items-center gap-2 rounded-xl bg-[#1E6FD9] px-5 py-3 text-sm font-bold text-white shadow-lg transition hover:bg-[#1558B0]"
                 >
-                  {current.cta} <ArrowRight className="h-4 w-4" />
+                  Open {current.label} Dashboard <ArrowRight className="h-4 w-4" />
                 </button>
                 <a
                   href="https://youtu.be/auZ3pS38_TY"
@@ -257,7 +257,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
                     Ready to manage <strong className="text-white">{hotelProfile.name}</strong>?
                   </span>
                   <button
-                    onClick={onEnterDashboard}
+                    onClick={() => onEnterDashboard(vertical)}
                     className="font-bold text-blue-300 hover:text-white"
                   >
                     Launch App →
@@ -294,10 +294,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ hotelProfile, onEnterD
                 <MessageCircle className="h-4 w-4" /> WhatsApp: 90577 03502
               </a>
               <button
-                onClick={onEnterDashboard}
+                onClick={() => onEnterDashboard(vertical)}
                 className="inline-flex items-center gap-2 rounded-xl bg-[#0b2243] px-5 py-2.5 text-xs font-bold text-white hover:bg-slate-800"
               >
-                Open Hotel PMS <ArrowRight className="h-4 w-4" />
+                Open {current.label} App <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           </div>

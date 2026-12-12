@@ -3,7 +3,10 @@ import { ActiveTab, Language, UserRole } from './types/pms';
 import { usePmsStore } from './store/usePmsStore';
 import { isSupabaseConfigured, supabase } from './lib/supabase';
 import { AuthScreen } from './components/AuthScreen';
-import { LandingPage } from './components/LandingPage';
+import { BusinessVertical, LandingPage } from './components/LandingPage';
+import { RestaurantDashboard } from './components/RestaurantDashboard';
+import { BilliardDashboard } from './components/BilliardDashboard';
+import { GymDashboard } from './components/GymDashboard';
 import { SidebarLayout } from './components/SidebarLayout';
 import { RoomsBoardModule } from './components/RoomsBoardModule';
 import { RoomsSetupModule } from './components/RoomsSetupModule';
@@ -47,6 +50,7 @@ export function App() {
 
   const store = usePmsStore(userId);
   const [showLanding, setShowLanding] = useState(true);
+  const [vertical, setVertical] = useState<BusinessVertical>('hotel');
   const [activeTab, setActiveTab] = useState<ActiveTab>('board');
   const [lang, setLang] = useState<Language>('en');
   const [role, setRole] = useState<UserRole>('owner');
@@ -57,7 +61,37 @@ export function App() {
     return (
       <LandingPage
         hotelProfile={store.state.hotelProfile}
-        onEnterDashboard={() => setShowLanding(false)}
+        onEnterDashboard={(v) => {
+          setVertical(v);
+          setShowLanding(false);
+        }}
+      />
+    );
+  }
+
+  if (vertical === 'restaurant') {
+    return (
+      <RestaurantDashboard
+        onGoHome={() => setShowLanding(true)}
+        onSwitchVertical={(v) => setVertical(v)}
+      />
+    );
+  }
+
+  if (vertical === 'billiard') {
+    return (
+      <BilliardDashboard
+        onGoHome={() => setShowLanding(true)}
+        onSwitchVertical={(v) => setVertical(v)}
+      />
+    );
+  }
+
+  if (vertical === 'gym') {
+    return (
+      <GymDashboard
+        onGoHome={() => setShowLanding(true)}
+        onSwitchVertical={(v) => setVertical(v)}
       />
     );
   }
