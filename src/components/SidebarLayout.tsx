@@ -37,6 +37,7 @@ import {
   X,
 } from 'lucide-react';
 import { ActiveTab, HotelProfile, Language, UserRole } from '../types/pms';
+import { supabase } from '../lib/supabase';
 
 interface SidebarLayoutProps {
   activeTab: ActiveTab;
@@ -349,8 +350,14 @@ export const SidebarLayout: React.FC<SidebarLayoutProps> = ({
                 <KeyRound className="h-3.5 w-3.5" />
               </button>
               <button
-                onClick={() => handleNavClick('subscribe')}
-                title="Account"
+                onClick={() => {
+                  if (supabase) {
+                    void supabase.auth.signOut();
+                  } else {
+                    handleNavClick('subscribe');
+                  }
+                }}
+                title="Sign out"
                 className="rounded-lg p-1.5 text-red-500 hover:bg-red-50"
               >
                 <LogOut className="h-3.5 w-3.5" />

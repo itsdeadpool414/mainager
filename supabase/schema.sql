@@ -268,6 +268,17 @@ insert into storage.buckets (id, name, public)
 values ('hotel-logos', 'hotel-logos', true), ('guest-ids', 'guest-ids', false)
 on conflict (id) do nothing;
 
+-- Storage Policies
+create policy "Public read hotel logos" on storage.objects
+  for select using (bucket_id = 'hotel-logos');
+
+create policy "Authenticated upload hotel logos" on storage.objects
+  for insert with check (bucket_id = 'hotel-logos' and auth.role() = 'authenticated');
+
+create policy "Authenticated manage guest ids" on storage.objects
+  for all using (bucket_id = 'guest-ids' and auth.role() = 'authenticated')
+  with check (bucket_id = 'guest-ids' and auth.role() = 'authenticated');
+
 -- Enable Realtime on live operational tables
 alter publication supabase_realtime add table public.rooms;
 alter publication supabase_realtime add table public.bookings;

@@ -204,6 +204,28 @@ export async function fetchAllPropertyEntities(propertyId: string) {
   };
 }
 
+export async function uploadHotelLogo(propertyId: string, file: File): Promise<string | null> {
+  if (!supabase) return null;
+  const ext = file.name.split('.').pop() || 'png';
+  const path = `${propertyId}/logo-${Date.now()}.${ext}`;
+  const { error } = await supabase.storage.from('hotel-logos').upload(path, file, { upsert: true });
+  if (error) return null;
+  const { data } = supabase.storage.from('hotel-logos').getPublicUrl(path);
+  return data.publicUrl;
+}
+
+export async function uploadGuestIdPhoto(
+  propertyId: string,
+  bookingId: string,
+  file: File
+): Promise<string | null> {
+  if (!supabase) return null;
+  const ext = file.name.split('.').pop() || 'jpg';
+  const path = `${propertyId}/${bookingId}-${Date.now()}.${ext}`;
+  const { error } = await supabase.storage.from('guest-ids').upload(path, file, { upsert: true });
+  return error ? null : path;
+}
+
 export function subscribePropertyRealtime(propertyId: string, onChange: () => void) {
   if (!supabase) return () => {};
 

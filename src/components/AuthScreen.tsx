@@ -17,6 +17,22 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onContinueDemo }) => {
   const [error, setError] = useState('');
   const [info, setInfo] = useState('');
 
+  const handleGoogleSignIn = async () => {
+    if (!supabase) return;
+    setError('');
+    setLoading(true);
+    try {
+      const { error: oauthErr } = await supabase.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin },
+      });
+      if (oauthErr) throw oauthErr;
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Google sign-in failed');
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!supabase) return;
@@ -82,7 +98,28 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onContinueDemo }) => {
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+        <button
+          type="button"
+          onClick={handleGoogleSignIn}
+          disabled={loading}
+          className="mt-4 flex w-full items-center justify-center gap-2.5 rounded-xl border border-blue-400/30 bg-white/10 py-2.5 text-sm font-bold text-white transition hover:bg-white/20 disabled:opacity-50"
+        >
+          <svg className="h-4 w-4" viewBox="0 0 24 24">
+            <path
+              fill="#EA4335"
+              d="M12 10.2v3.9h5.5c-.2 1.3-1.5 3.8-5.5 3.8-3.3 0-6-2.7-6-6s2.7-6 6-6c1.9 0 3.1.8 3.9 1.5l2.6-2.5C16.9 3.3 14.7 2.4 12 2.4 6.7 2.4 2.4 6.7 2.4 12s4.3 9.6 9.6 9.6c5.5 0 9.2-3.9 9.2-9.4 0-.6-.1-1.1-.2-1.6H12z"
+            />
+          </svg>
+          Continue with Google
+        </button>
+
+        <div className="my-4 flex items-center gap-3 text-[11px] text-slate-400">
+          <span className="h-px flex-1 bg-blue-400/20" />
+          OR WITH EMAIL
+          <span className="h-px flex-1 bg-blue-400/20" />
+        </div>
+
+        <form onSubmit={handleSubmit} className="space-y-3">
           {mode === 'signup' && (
             <>
               <div className="relative">
